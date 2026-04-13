@@ -9,8 +9,9 @@ import { fileNameEndsWithFtl } from './utils'
 import completionProvider from './providers/completion'
 import referenceProvider from './providers/reference'
 import colorProvider from './providers/color'
+import { registerExtractToLocalization } from './providers/command-extract-to-localization'
 
-const activate = (_context: vscode.ExtensionContext) => {
+const activate = (context: vscode.ExtensionContext) => {
   vscode.workspace.findFiles('**/*.ftl')
     .then(uris =>
       uris.forEach(async (uri) => {
@@ -56,6 +57,7 @@ const activate = (_context: vscode.ExtensionContext) => {
   })
 
   registerCodeActionExtractStringToFluent()
+  registerExtractToLocalization(context)
   vscode.languages.registerDefinitionProvider('fluent', definitionProvider)
   vscode.languages.registerDocumentSymbolProvider('fluent', documentSymbolProvider)
   vscode.languages.registerHoverProvider('fluent', hoverProvider)
